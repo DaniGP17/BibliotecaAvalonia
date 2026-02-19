@@ -1,0 +1,113 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BibliotecaAvalonia.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="BibliotecaAvalonia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Biblioteca Digital"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel>
+
+        <!-- ══ BARRA SUPERIOR: TÍTULO ══════════════════════════════ -->
+        <Border DockPanel.Dock="Top" Background="#2C3E50" Padding="16,10">
+            <TextBlock Text="Biblioteca Digital"
+                       FontSize="22" FontWeight="Bold"
+                       Foreground="White"/>
+        </Border>
+
+        <!-- ══ BARRA DE HERRAMIENTAS ════════════════════════════════ -->
+        <Border DockPanel.Dock="Top" Background="#34495E" Padding="8,6">
+            <WrapPanel Orientation="Horizontal" ItemHeight="36">
+
+                <!-- CRUD -->
+                <Button Content="Nuevo" Command="{Binding CrearArticuloCommand}"
+                        Margin="4,0" ToolTip.Tip="Crear artículo"
+                        Background="#27AE60" Foreground="White" Padding="10,4"/>
+                <Button Content="Editar" Command="{Binding EditarArticuloCommand}"
+                        Margin="4,0" ToolTip.Tip="Editar artículo seleccionado"
+                        Background="#2980B9" Foreground="White" Padding="10,4"/>
+                <Button Content="Eliminar" Command="{Binding EliminarArticuloCommand}"
+                        Margin="4,0" ToolTip.Tip="Eliminar artículo seleccionado"
+                        Background="#C0392B" Foreground="White" Padding="10,4"/>
+
+                <!-- Préstamo -->
+                <Button Content="Préstamo/Dev." Command="{Binding GestionarPrestamoCommand}"
+                        Margin="4,0" ToolTip.Tip="Prestar o devolver libro seleccionado"
+                        Background="#8E44AD" Foreground="White" Padding="10,4"/>
+
+                <!-- Valoraciones -->
+                <Button Content="Valorar" Command="{Binding AnadirValoracionCommand}"
+                        Margin="4,0" ToolTip.Tip="Añadir valoración"
+                        Background="#E67E22" Foreground="White" Padding="10,4"/>
+                <Button Content="Ver valoraciones" Command="{Binding VerValoracionesCommand}"
+                        Margin="4,0" ToolTip.Tip="Ver valoraciones del artículo"
+                        Background="#E67E22" Foreground="White" Padding="10,4"/>
+
+                <!-- CSV -->
+                <Button Content="Exportar CSV" Command="{Binding ExportarCsvCommand}"
+                        Margin="4,0" Background="#16A085" Foreground="White" Padding="10,4"/>
+                <Button Content="Importar CSV" Command="{Binding ImportarCsvCommand}"
+                        Margin="4,0" Background="#16A085" Foreground="White" Padding="10,4"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- ══ BARRA DE BÚSQUEDA ════════════════════════════════════ -->
+        <Border DockPanel.Dock="Top" Background="#34495e" Padding="10,6">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Buscar:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding TextoBusqueda}"
+                         Watermark="Título..."
+                         Width="220"/>
+                <TextBlock Text="Tipo:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <ComboBox ItemsSource="{Binding TiposFiltro}"
+                          SelectedItem="{Binding FiltroTipo}"
+                          Width="130"/>
+                <Button Content="Buscar" Command="{Binding BuscarCommand}"
+                        Background="#2980B9" Foreground="White" Padding="10,4"/>
+                <Button Content="Limpiar" Command="{Binding LimpiarBusquedaCommand}"
+                        Padding="10,4"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ══ BARRA DE ESTADO ══════════════════════════════════════ -->
+        <Border DockPanel.Dock="Bottom" Background="#BDC3C7" Padding="10,4">
+            <TextBlock Text="{Binding MensajeEstado}" FontSize="12" Foreground="#2C3E50"/>
+        </Border>
+
+        <!-- ══ TABLA DEL CATÁLOGO ════════════════════════════════════ -->
+        <DataGrid Name="GridCatalogo"
+                  ItemsSource="{Binding Catalogo}"
+                  SelectedItem="{Binding ArticuloSeleccionado}"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  GridLinesVisibility="Horizontal"
+                  CanUserReorderColumns="True"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  Margin="0">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"     Binding="{Binding Id}"              Width="100"/>
+                <DataGridTextColumn Header="Tipo"   Binding="{Binding Tipo}"             Width="100"/>
+                <DataGridTextColumn Header="Título" Binding="{Binding Titulo}"           Width="*"/>
+                <DataGridTextColumn Header="Autor"  Binding="{Binding Autor}"            Width="200"/>
+                <DataGridTextColumn Header="Año"    Binding="{Binding Anio}"             Width="100"/>
+                <DataGridTextColumn Header="ISBN"   Binding="{Binding Isbn}"             Width="200"/>
+                <DataGridTextColumn Header="Estado" Binding="{Binding Estado}"           Width="110"/>
+                <DataGridTextColumn Header="Disponibilidad" Binding="{Binding DisponibilidadAudio}" Width="300"/>
+                <DataGridTextColumn Header="F. Adquisición" Binding="{Binding FechaAdquisicion}"   Width="170"/>
+                <DataGridTextColumn Header="Media" Binding="{Binding ValoracionMedia}"  Width="100"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </DockPanel>
+</Window>

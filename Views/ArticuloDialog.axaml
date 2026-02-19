@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BibliotecaAvalonia.ViewModels"
+        x:Class="BibliotecaAvalonia.Views.ArticuloDialog"
+        x:DataType="vm:ArticuloDialogViewModel"
+        Title="{Binding TituloDialogo}"
+        Width="480" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Design.DataContext>
+        <vm:ArticuloDialogViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Margin="20" Spacing="12">
+
+        <!-- Tipo -->
+        <TextBlock Text="Tipo de artículo" FontWeight="SemiBold"/>
+        <ComboBox ItemsSource="{Binding TiposDisponibles}"
+                  SelectedItem="{Binding TipoSeleccionado}"
+                  IsEnabled="{Binding !EsEdicion}"
+                  HorizontalAlignment="Stretch"/>
+
+        <!-- Título -->
+        <TextBlock Text="Título *" FontWeight="SemiBold"/>
+        <TextBox Text="{Binding Titulo}" Watermark="Título del artículo"/>
+
+        <!-- Autor -->
+        <TextBlock Text="Autor *" FontWeight="SemiBold"/>
+        <TextBox Text="{Binding Autor}" Watermark="Nombre del autor"/>
+
+        <!-- Año -->
+        <TextBlock Text="Año *" FontWeight="SemiBold"/>
+        <NumericUpDown Value="{Binding Anio}"
+                       Minimum="1500"
+                       Maximum="2099"
+                       FormatString="0"
+                       HorizontalAlignment="Stretch"/>
+
+        <!-- Fecha de adquisición -->
+        <TextBlock Text="Fecha de adquisición *" FontWeight="SemiBold"/>
+        <CalendarDatePicker SelectedDate="{Binding FechaAdquisicion}"
+                            HorizontalAlignment="Stretch"/>
+
+        <!-- ── Campos LIBRO ── -->
+        <StackPanel Name="PanelLibro" Spacing="6">
+            <TextBlock Text="ISBN-10 *" FontWeight="SemiBold"/>
+            <TextBox Name="TxtIsbn" Text="{Binding Isbn}"
+                     Watermark="10 dígitos (ej. 0306406152)"
+                     MaxLength="13"/>
+        </StackPanel>
+
+        <!-- ── Campos AUDIOLIBRO ── -->
+        <StackPanel Name="PanelAudio" Spacing="6">
+            <TextBlock Text="Disponible desde *" FontWeight="SemiBold"/>
+            <CalendarDatePicker SelectedDate="{Binding FechaInicio}"
+                                HorizontalAlignment="Stretch"/>
+            <TextBlock Text="Disponible hasta *" FontWeight="SemiBold"/>
+            <CalendarDatePicker SelectedDate="{Binding FechaFin}"
+                                HorizontalAlignment="Stretch"/>
+        </StackPanel>
+
+        <!-- Botones -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,10,0,0">
+            <Button Name="BtnAceptar" Content="Aceptar"
+                    Background="#27AE60" Foreground="White" Padding="14,6"/>
+            <Button Name="BtnCancelar" Content="Cancelar"
+                    Padding="14,6"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>

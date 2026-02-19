@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BibliotecaAvalonia.ViewModels"
+        x:Class="BibliotecaAvalonia.Views.ValoracionDialog"
+        x:DataType="vm:ValoracionDialogViewModel"
+        Title="Añadir valoración"
+        Width="440" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Design.DataContext>
+        <vm:ValoracionDialogViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Margin="20" Spacing="12">
+
+        <TextBlock Text="Identificador de usuario *" FontWeight="SemiBold"/>
+        <TextBox Text="{Binding IdentificadorUsuario}" Watermark="Tu nombre o alias"/>
+
+        <TextBlock Text="Nota (0 – 10) *" FontWeight="SemiBold"/>
+        <NumericUpDown Value="{Binding Nota}"
+                       Minimum="0" Maximum="10"
+                       Increment="0.5"
+                       FormatString="F1"
+                       HorizontalAlignment="Stretch"/>
+
+        <TextBlock Text="Comentario (opcional)" FontWeight="SemiBold"/>
+        <TextBox Text="{Binding Comentario}"
+                 Watermark="Escribe tu comentario..."
+                 AcceptsReturn="True"
+                 Height="80"
+                 TextWrapping="Wrap"/>
+
+        <TextBlock Text="Palabras clave (opcional, separadas por comas)" FontWeight="SemiBold"/>
+        <TextBox Text="{Binding PalabrasClave}" Watermark="ej. aventura, recomendado, clásico"/>
+
+        <!-- Botones -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,10,0,0">
+            <Button Name="BtnAceptar" Content="Guardar valoración"
+                    Background="#E67E22" Foreground="White" Padding="14,6"/>
+            <Button Name="BtnCancelar" Content="Cancelar" Padding="14,6"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>
